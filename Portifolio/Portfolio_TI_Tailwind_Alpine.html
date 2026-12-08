@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfólio de TI · Keven</title>
+  <!-- Versão com Tailwind (layout em utilitários) e Alpine (estado e filtros) -->
+  <!-- Versão com Tailwind (layout em utilitários) e Alpine (estado e filtros) -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+  <style>
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --papel: #f5f2f8;
+  --tinta: #1d0a26;
+  --tinta-2: #5f5069;
+  --roxo: #662c92;
+  --roxo-2: #43054e;
+  --menta: #19c3a6;
+  --menta-2: #0b6b5a;
+  --linha: #ddd0e9;
+  --branco: #ffffff;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 1.0625rem/1.6 "Trebuchet MS", "Segoe UI", Arial, sans-serif; }
+.shell { max-width: 1120px; margin-inline: auto; padding-inline: 1.25rem; }
+.hero { background: linear-gradient(160deg, var(--tinta), var(--roxo)); color: var(--branco); padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(2.5rem, 6vw, 3.5rem); }
+.hero-grade { display: grid; gap: 2.25rem; align-items: end; }
+.role { margin: 0 0 .9rem; font-family: Consolas, "Courier New", monospace; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--menta); }
+h1, h2, h3 { font-weight: 700; }
+h1 { margin: 0 0 1.1rem; font-size: clamp(3rem, 10vw, 6rem); line-height: .95; letter-spacing: -.05em; }
+.intro { max-width: 44ch; margin: 0; font-size: 1.2rem; color: #e4d3f2; }
+.acoes { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+.botao-hero { display: inline-flex; padding: .7rem 1.2rem; font-weight: bold; text-decoration: none; border-radius: 999px; transition: transform .2s var(--ease), background .2s var(--ease), color .2s var(--ease); }
+.botao-hero:hover { transform: translateY(-2px); }
+.botao-cheio { background: var(--menta); color: var(--tinta); }
+.botao-linha { border: 2px solid #b78bd6; color: var(--branco); }
+.botao-linha:hover { background: var(--branco); color: var(--roxo-2); }
+.numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+.numeros div { padding: .9rem 1rem; background: rgba(255,255,255,.08); border-radius: .75rem; }
+.numeros strong { display: block; font-family: Consolas, "Courier New", monospace; font-size: 2rem; line-height: 1; color: var(--menta); }
+.numeros span { font-size: .9rem; color: #e4d3f2; }
+main { padding-block: 3rem 4rem; }
+.cabecalho-secao { margin-bottom: 1.25rem; }
+h2 { margin: 0; font-size: clamp(1.9rem, 4vw, 2.4rem); letter-spacing: -.03em; }
+.cabecalho-secao p { margin: .3rem 0 0; color: var(--tinta-2); }
+.busca label, .rotulo-chips { display: block; margin-bottom: .35rem; font-size: .9rem; font-weight: bold; }
+.busca input { width: 100%; min-height: 2.9rem; padding: .5rem .9rem; font: inherit; color: var(--tinta); background: var(--branco); border: 2px solid var(--linha); border-radius: .6rem; transition: border-color .2s var(--ease), box-shadow .2s var(--ease); }
+.busca input:focus { outline: none; border-color: var(--roxo); box-shadow: 0 0 0 3px rgba(102,44,146,.2); }
+.filtros { display: grid; gap: 1rem; margin-bottom: .5rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip { min-height: 2.5rem; padding: .35rem .95rem; font: inherit; font-size: .95rem; font-weight: bold; color: var(--tinta); background: var(--branco); border: 2px solid var(--linha); border-radius: 999px; cursor: pointer; transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease); }
+.chip:hover { border-color: var(--roxo); }
+.chip[aria-pressed="true"] { color: var(--branco); background: var(--roxo); border-color: var(--roxo); }
+.chip.limpar { background: transparent; border-style: dashed; }
+.status { margin: 1rem 0 1.25rem; font-family: Consolas, "Courier New", monospace; font-size: .9rem; color: var(--tinta-2); }
+.project { display: flex; flex-direction: column; height: 100%; padding: 1.35rem 1.4rem 1.2rem; background: var(--branco); border: 2px solid var(--linha); border-left: 6px solid var(--menta); border-radius: .25rem .9rem .9rem .25rem; transition: transform .25s var(--ease), border-color .25s var(--ease); animation: entrar .4s var(--ease) both; }
+.project:hover { transform: translateY(-4px); border-color: var(--roxo); border-left-color: var(--menta); }
+@keyframes entrar { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.topo-card { display: flex; justify-content: space-between; align-items: center; margin-bottom: .8rem; }
+.numero { font-family: Consolas, "Courier New", monospace; font-size: .85rem; color: var(--tinta-2); }
+.category { margin: 0; padding: .15rem .55rem; font-family: Consolas, "Courier New", monospace; font-size: .75rem; font-weight: bold; letter-spacing: .05em; text-transform: uppercase; color: var(--menta-2); background: #dff5f0; border-radius: .3rem; }
+.project h3 { margin: 0 0 .5rem; font-size: 1.25rem; line-height: 1.2; }
+.project p { margin: 0 0 .9rem; color: var(--tinta-2); }
+.project .stack { margin: auto 0 .6rem; padding-top: .8rem; font-family: Consolas, "Courier New", monospace; font-size: .8rem; color: var(--tinta); border-top: 1px dashed var(--linha); }
+.ver-codigo { font-weight: bold; font-size: .95rem; color: var(--roxo); text-decoration: underline; text-decoration-color: var(--menta); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.ver-codigo:hover { color: var(--roxo-2); }
+.sobre { display: grid; gap: 2rem; margin-top: 4rem; padding-top: 2.5rem; border-top: 3px solid var(--roxo); }
+.sobre h2 { font-size: 1.7rem; }
+.sobre p { max-width: 58ch; margin: .5rem 0 0; }
+.ferramentas { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0 0; padding: 0; list-style: none; }
+.ferramentas li { padding: .3rem .8rem; font-family: Consolas, "Courier New", monospace; font-size: .85rem; border: 2px solid var(--tinta); border-radius: 999px; }
+footer { padding-block: 1.4rem; font-size: .95rem; color: #d9c8e6; background: var(--tinta); }
+:focus-visible { outline: 3px solid var(--menta); outline-offset: 3px; }
+[hidden] { display: none !important; }
+@media (min-width: 768px) {
+  .hero-grade { grid-template-columns: 1.6fr 1fr; }
+  .sobre { grid-template-columns: 1fr 1fr; }
+  .filtros { grid-template-columns: 1fr 1.4fr; align-items: end; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+[x-cloak] { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="shell hero-grade">
+      <div>
+        <p class="role">Portfólio de TI · Interfaces web</p>
+        <h1>Keven</h1>
+        <p class="intro">Estudante de Análise e Desenvolvimento de Sistemas no CEUB. Monto telas com HTML, CSS e JavaScript e estou aprendendo Tailwind e Alpine.</p>
+        <div class="acoes">
+          <a class="botao-hero botao-cheio" href="#projetos">Ver projetos</a>
+          <a class="botao-hero botao-linha" href="../Aula03_Calculadora_Media/index.html">Boletim rápido</a>
+        </div>
+      </div>
+      <div class="numeros">
+        <div><strong>8</strong><span>projetos</span></div>
+        <div><strong>3</strong><span>linguagens</span></div>
+        <div><strong>4</strong><span>categorias</span></div>
+      </div>
+    </div>
+  </header>
+  <main class="shell" x-data="portfolio()">
+    <section id="projetos" aria-labelledby="titulo-projetos">
+      <div class="cabecalho-secao">
+        <h2 id="titulo-projetos">Projetos</h2>
+        <p>Atividades feitas na disciplina de Desenvolvimento de Interface.</p>
+      </div>
+      <div class="filtros md:grid-cols-[1fr_1.4fr]">
+        <div class="busca">
+          <label for="busca">Buscar projeto</label>
+          <input id="busca" type="search" placeholder="Ex.: média" x-model="busca">
+        </div>
+        <div>
+          <span class="rotulo-chips" id="rotulo-categoria">Categoria</span>
+          <div class="chips" role="group" aria-labelledby="rotulo-categoria">
+            <template x-for="opcao in opcoes" :key="opcao.valor">
+              <button type="button" class="chip" :aria-pressed="String(categoria === opcao.valor)"
+                      @click="categoria = opcao.valor" x-text="opcao.rotulo"></button>
+            </template>
+            <button type="button" id="limpar" class="chip limpar" @click="limpar()">Limpar filtros</button>
+          </div>
+        </div>
+      </div>
+      <p id="status" class="status" role="status" x-text="mensagem">8 projetos encontrados</p>
+      <div id="lista" class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <template x-for="(projeto, indice) in projetosVisiveis" :key="projeto.id">
+          <article class="project" :style="{ animationDelay: (indice * 50) + 'ms' }">
+            <div class="topo-card">
+              <p class="category" x-text="projeto.categoria"></p>
+              <span class="numero" x-text="String(projeto.id).padStart(2, '0')"></span>
+            </div>
+            <h3 x-text="projeto.titulo"></h3>
+            <p x-text="projeto.descricao"></p>
+            <p class="stack" x-text="projeto.stack"></p>
+            <a class="ver-codigo" :href="projeto.link">Ver código</a>
+          </article>
+        </template>
+      </div>
+    </section>
+    <section class="sobre" aria-labelledby="titulo-sobre">
+      <div>
+        <h2 id="titulo-sobre">Sobre mim</h2>
+        <p>Curso Análise e Desenvolvimento de Sistemas no CEUB. Este portfólio reúne as atividades de Desenvolvimento de Interface, da primeira página em HTML até a calculadora feita com Tailwind e Alpine.</p>
+      </div>
+      <div>
+        <h2>Ferramentas</h2>
+        <ul class="ferramentas"><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>Tailwind</li><li>Alpine</li><li>Git</li><li>GitHub</li><li>VS Code</li></ul>
+      </div>
+    </section>
+  </main>
+  <footer><div class="shell"><span>Keven · Desenvolvimento de Interface · CEUB</span></div></footer>
+  <script>
+    function normalizar(texto) {
+      return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+    }
+
+    const projetos = [
+      {
+            "id": 1,
+            "categoria": "Páginas",
+            "titulo": "Web por dentro",
+            "descricao": "Página de HTML e CSS com navegação fixa, galeria em SVG, tabela de tipos de dados e layout que se adapta ao celular.",
+            "stack": "HTML · CSS",
+            "link": "../Primeira_Pagina_HTML/index.html"
+      },
+      {
+            "id": 2,
+            "categoria": "Lógica",
+            "titulo": "Cadastro e operadores no console",
+            "descricao": "Variáveis, tipos de dados e operadores aritméticos, de comparação e lógicos, com o resultado impresso no Console.",
+            "stack": "JavaScript",
+            "link": "../Aula01_Javascript/script.js"
+      },
+      {
+            "id": 3,
+            "categoria": "Aplicações",
+            "titulo": "Calculadora de operações",
+            "descricao": "Recebe dois números e mostra soma, subtração, multiplicação e divisão, com aviso para divisão por zero.",
+            "stack": "HTML · CSS · JavaScript",
+            "link": "../Aula01_Javascript/index.html"
+      },
+      {
+            "id": 4,
+            "categoria": "Aplicações",
+            "titulo": "Verificador de idade",
+            "descricao": "Valida a idade digitada, informa se a pessoa é maior ou menor de idade e quantos anos faltam para os 18.",
+            "stack": "HTML · CSS · JavaScript",
+            "link": "../Aula02_Javascript/Lab01_Verificador_Idade/index.html"
+      },
+      {
+            "id": 5,
+            "categoria": "Aplicações",
+            "titulo": "Média e situação",
+            "descricao": "Calcula a média de três notas e indica se o estudante está aprovado ou em recuperação, apontando a nota com problema.",
+            "stack": "HTML · CSS · JavaScript",
+            "link": "../Aula02_Javascript/Lab02_Media_Situacao/index.html"
+      },
+      {
+            "id": 6,
+            "categoria": "Lógica",
+            "titulo": "Exercícios de fixação",
+            "descricao": "Par ou ímpar, desconto, controle de acesso, saudação, temperatura e um cadastro validado, tudo respondendo na página.",
+            "stack": "HTML · CSS · JavaScript",
+            "link": "../Aula02_Javascript/Exercicios_Fixacao/index.html"
+      },
+      {
+            "id": 7,
+            "categoria": "Aplicações",
+            "titulo": "Boletim rápido com funções",
+            "descricao": "Informa nome e três notas e classifica em Aprovado, Recuperação ou Reprovado, com as regras separadas da interface.",
+            "stack": "HTML · CSS · JavaScript",
+            "link": "../Aula03_Calculadora_Media/index.html"
+      },
+      {
+            "id": 8,
+            "categoria": "Frameworks",
+            "titulo": "Média ponderada com Tailwind e Alpine",
+            "descricao": "Três notas com pesos diferentes, grade responsiva do Tailwind e estado da página controlado pelo Alpine.",
+            "stack": "HTML · Tailwind · Alpine",
+            "link": "../Framework_Tailwind_Alpine/index.html"
+      }
+]
+
+    const nomesCategorias = ["Páginas", "Aplicações", "Frameworks", "Lógica"]
+
+    function portfolio() {
+      return {
+        busca: '',
+        categoria: '',
+        projetos,
+        opcoes: [{ valor: '', rotulo: 'Todas' }, ...nomesCategorias.map(c => ({ valor: c, rotulo: c }))],
+
+        get projetosVisiveis() {
+          const termo = normalizar(this.busca)
+          return this.projetos.filter(p => {
+            const texto = [p.categoria, p.titulo, p.descricao, p.stack].join(' ')
+            const bateBusca = normalizar(texto).includes(termo)
+            const bateCategoria = !this.categoria || p.categoria === this.categoria
+            return bateBusca && bateCategoria
+          })
+        },
+
+        get mensagem() {
+          const n = this.projetosVisiveis.length
+          return n
+            ? n + (n === 1 ? ' projeto encontrado' : ' projetos encontrados')
+            : 'Nenhum projeto encontrado.'
+        },
+
+        limpar() {
+          this.busca = ''
+          this.categoria = ''
+        }
+      }
+    }
+  </script>
+</body>
+</html>
