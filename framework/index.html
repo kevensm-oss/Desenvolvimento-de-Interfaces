@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Média ponderada · Tailwind + Alpine</title>
+  <!-- Tailwind (visual e layout) e Alpine (estado e eventos), ambos via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+  <style type="text/tailwindcss">
+    @theme {
+      --color-roxo: #662c92;
+      --color-roxo-escuro: #43054e;
+      --color-menta: #0f9d84;
+      --color-papel: #f5f2f8;
+    }
+  </style>
+</head>
+<body class="bg-papel text-zinc-900 antialiased">
+  <main x-data="calculadora()" class="mx-auto max-w-2xl px-4 py-10">
+    <h1 class="text-3xl font-bold text-roxo-escuro">Média ponderada</h1>
+    <p class="mt-2 text-zinc-600">
+      Cada nota tem um peso. Informe as três notas de 0 a 10. Os pesos são 3, 3 e 4.
+    </p>
+
+    <form class="mt-6 rounded-2xl bg-white p-6 shadow-md ring-1 ring-zinc-200" @submit.prevent="calcular" novalidate>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <template x-for="item in itens" :key="item.id">
+          <div>
+            <label :for="item.id" class="mb-1 block text-sm font-semibold" x-text="item.rotulo"></label>
+            <input :id="item.id" type="number" min="0" max="10" step="any" inputmode="decimal"
+                   x-model.number="item.nota" @input="limpar()"
+                   class="w-full rounded-lg border border-zinc-300 px-3 py-2 focus:border-menta focus:outline-none focus:ring-2 focus:ring-menta/40">
+            <p class="mt-1 text-xs text-zinc-500">peso <span x-text="item.peso"></span></p>
+          </div>
+        </template>
+      </div>
+
+      <button type="submit"
+              class="mt-6 w-full rounded-lg bg-roxo px-4 py-3 font-semibold text-white transition hover:bg-roxo-escuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-menta sm:w-auto">
+        Calcular
+      </button>
+    </form>
+
+    <p role="status" aria-live="polite" x-show="mensagem" x-cloak x-text="mensagem"
+       class="mt-5 rounded-lg px-4 py-3 font-semibold"
+       :class="{
+         'bg-emerald-100 text-emerald-900': tipo === 'aprovado',
+         'bg-amber-100 text-amber-900': tipo === 'recuperacao',
+         'bg-rose-100 text-rose-900': tipo === 'reprovado' || tipo === 'erro'
+       }"></p>
+
+    <table class="mt-8 w-full text-left text-sm">
+      <caption class="mb-2 text-left text-zinc-600">Situação pela média</caption>
+      <tbody class="divide-y divide-zinc-200">
+        <tr><th class="py-2 pr-4 font-medium">7 ou mais</th><td>Aprovado</td></tr>
+        <tr><th class="py-2 pr-4 font-medium">De 5 até menos de 7</th><td>Em recuperação</td></tr>
+        <tr><th class="py-2 pr-4 font-medium">Menos de 5</th><td>Reprovado</td></tr>
+      </tbody>
+    </table>
+  </main>
+
+  <style>[x-cloak] { display: none !important; }</style>
+  <script>
+    function calculadora() {
+      return {
+        itens: [
+          { id: 'p1', rotulo: 'Prova 1', peso: 3, nota: '' },
+          { id: 'p2', rotulo: 'Prova 2', peso: 3, nota: '' },
+          { id: 'tr', rotulo: 'Trabalho', peso: 4, nota: '' }
+        ],
+        mensagem: '',
+        tipo: '',
+
+        limpar() {
+          this.mensagem = ''
+          this.tipo = ''
+        },
+
+        calcular() {
+          // v-model.number deixa '' quando o campo está vazio ou inválido
+          const faltando = this.itens.find(i => i.nota === '' || i.nota === null)
+          if (faltando) {
+            this.tipo = 'erro'
+            this.mensagem = 'Preencha: ' + faltando.rotulo + '.'
+            return
+          }
+
+          const fora = this.itens.find(i => !Number.isFinite(i.nota) || i.nota < 0 || i.nota > 10)
+          if (fora) {
+            this.tipo = 'erro'
+            this.mensagem = fora.rotulo + ' precisa estar entre 0 e 10.'
+            return
+          }
+
+          const somaPesos = this.itens.reduce((s, i) => s + i.peso, 0)
+          const media = this.itens.reduce((s, i) => s + i.nota * i.peso, 0) / somaPesos
+
+          let situacao = 'Reprovado'
+          this.tipo = 'reprovado'
+          if (media >= 7) { situacao = 'Aprovado'; this.tipo = 'aprovado' }
+          else if (media >= 5) { situacao = 'Em recuperação'; this.tipo = 'recuperacao' }
+
+          const texto = media.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 2 })
+          this.mensagem = 'Média ponderada ' + texto + ' · ' + situacao
+        }
+      }
+    }
+  </script>
+</body>
+</html>
