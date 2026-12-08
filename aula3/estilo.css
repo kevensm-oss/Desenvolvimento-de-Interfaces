@@ -1,0 +1,84 @@
+* { box-sizing: border-box; }
+
+:root {
+  --roxo: #662c92;
+  --roxo-escuro: #43054e;
+  --menta: #0f9d84;
+  --fundo: #f5f2f8;
+}
+
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: "Trebuchet MS", system-ui, sans-serif;
+  color: #221a2b;
+  background: var(--fundo);
+}
+
+main {
+  max-width: 520px;
+  margin: 24px auto;
+  padding: 28px;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 22px rgba(34, 26, 43, .14);
+}
+
+.selo {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 3px 10px;
+  font-size: .8rem;
+  font-weight: bold;
+  color: #0b6b5a;
+  background: #dff5f0;
+  border-radius: 999px;
+}
+
+h1 { margin: 0; color: var(--roxo-escuro); font-size: 1.8rem; }
+.apoio { margin: 6px 0 20px; color: #6b5d77; }
+
+.campo { margin-bottom: 14px; }
+label { display: block; margin-bottom: 6px; font-weight: bold; }
+
+input {
+  width: 100%;
+  padding: 11px 12px;
+  font: inherit;
+  border: 1px solid #b9aec5;
+  border-radius: 8px;
+}
+
+.notas { display: grid; gap: 12px; grid-template-columns: repeat(3, 1fr); }
+.notas .campo { margin-bottom: 0; }
+
+button {
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px;
+  font: inherit;
+  font-weight: bold;
+  color: #fff;
+  background: var(--roxo);
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+button:hover { background: var(--roxo-escuro); }
+
+input:focus-visible, button:focus-visible { outline: 3px solid var(--menta); outline-offset: 2px; }
+
+.resultado { min-height: 3.2rem; margin: 18px 0; padding: 12px 14px; font-weight: bold; border-radius: 8px; background: #efeaf4; }
+.resultado.erro { color: #a10f2b; background: #fde8ec; }
+.resultado.aprovado { color: #0b6b5a; background: #dff5f0; }
+.resultado.recuperacao { color: #8a5200; background: #fff1d6; }
+.resultado.reprovado { color: #a10f2b; background: #fde8ec; }
+
+.legenda { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.legenda caption { text-align: left; margin-bottom: 6px; color: #6b5d77; }
+.legenda th, .legenda td { padding: 7px 4px; text-align: left; border-top: 1px solid #e4dbed; }
+
+@media (max-width: 440px) {
+  .notas { grid-template-columns: 1fr; }
+}

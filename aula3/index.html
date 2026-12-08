@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projeto da Aula 03 · Calculadora de média</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main>
+    <header>
+      <p class="selo">Aula 03 · projeto integrador</p>
+      <h1 id="titulo">Boletim rápido</h1>
+      <p class="apoio">Informe o estudante e as três notas para ver a média e a situação.</p>
+    </header>
+
+    <div class="campo">
+      <label for="estudante">Nome do estudante</label>
+      <input id="estudante" type="text" autocomplete="off">
+    </div>
+
+    <div class="notas">
+      <div class="campo">
+        <label for="nota1">Nota 1</label>
+        <input id="nota1" type="number" min="0" max="10" step="0.1">
+      </div>
+      <div class="campo">
+        <label for="nota2">Nota 2</label>
+        <input id="nota2" type="number" min="0" max="10" step="0.1">
+      </div>
+      <div class="campo">
+        <label for="nota3">Nota 3</label>
+        <input id="nota3" type="number" min="0" max="10" step="0.1">
+      </div>
+    </div>
+
+    <button id="calcular" type="button">Calcular média</button>
+
+    <p id="resultado" class="resultado" role="status" aria-live="polite"></p>
+
+    <table class="legenda">
+      <caption>Como a situação é definida</caption>
+      <tr><th scope="row">7 ou mais</th><td>Aprovado</td></tr>
+      <tr><th scope="row">De 5 até menos de 7</th><td>Recuperação</td></tr>
+      <tr><th scope="row">Menos de 5</th><td>Reprovado</td></tr>
+    </table>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
